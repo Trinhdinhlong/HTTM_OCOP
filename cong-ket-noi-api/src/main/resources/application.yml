@@ -1,0 +1,19 @@
+server:
+  port: 8080 # Cổng duy nhất để Frontend gọi vào
+
+spring:
+  application:
+    name: cong-ket-noi-api
+  cloud:
+    gateway:
+      routes:
+        # Tuyến đường cho Dịch vụ Sản phẩm
+        - id: tuyen-duong-san-pham
+          uri: lb://dich-vu-san-pham # lb: load balancer, dùng tên đăng ký trên Eureka
+          predicates:
+            - Path=/api/san-pham/** # Tất cả request bắt đầu bằng /api/san-pham/ sẽ được đẩy đi
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

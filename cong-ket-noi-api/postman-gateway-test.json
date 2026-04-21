@@ -1,0 +1,63 @@
+{
+  "info": {
+    "_postman_id": "ocop-gateway-test-2026",
+    "name": "OCOP Gateway Test",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Lấy danh sách sản phẩm qua Gateway",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/san-pham/danh-sach",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "san-pham", "danh-sach"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Lấy tất cả sản phẩm (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/san-pham",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "san-pham"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Thêm sản phẩm mới (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nguoiBanId\": \"00000000-0000-0000-0000-000000000001\",\n  \"danhMucId\": 1,\n  \"donViId\": \"kg\",\n  \"tenSanPham\": \"Sản phẩm test Gateway\",\n  \"moTa\": \"Mô tả sản phẩm test Gateway\",\n  \"anhDaiDien\": \"\",\n  \"trangThai\": \"ACTIVE\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/san-pham",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "san-pham"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
